@@ -56,7 +56,14 @@ struct RGBBorder: ViewModifier {
                     .shadow(color: preferences.palette.colors.first?.opacity(0.25) ?? .cyan, radius: 8)
                     .allowsHitTesting(false)
             }
-            .onAppear { withAnimation(.linear(duration: preferences.rgbSpeed).repeatForever(autoreverses: false)) { phase = true } }
+            .onAppear { restartAnimation() }
+            .onChange(of: preferences.rgbSpeed) { _ in restartAnimation() }
+    }
+    private func restartAnimation() {
+        phase = false
+        DispatchQueue.main.async {
+            withAnimation(.linear(duration: preferences.rgbSpeed).repeatForever(autoreverses: false)) { phase = true }
+        }
     }
 }
 
