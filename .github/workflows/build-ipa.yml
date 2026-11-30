@@ -1,0 +1,41 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate
+      - name: Build unsigned app
+        run: >-
+          xcodebuild -project ScannerQR.xcodeproj -scheme ScannerQR
+          -configuration Release -sdk iphoneos -destination 'generic/platform=iOS'
+          -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY=""
+          CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO build
+      - name: Package IPA
+        run: |
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/ScannerQR.app"
+          test -d "$APP_PATH"
+          mkdir -p build/Payload
+          cp -R "$APP_PATH" build/Payload/ScannerQR.app
+          cd build
+          /usr/bin/zip -qry "$GITHUB_WORKSPACE/ScannerQR-unsigned.ipa" Payload
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScannerQR-unsigned-ipa
+          path: ScannerQR-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14

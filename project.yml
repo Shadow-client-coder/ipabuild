@@ -1,0 +1,31 @@
+name: ScannerQR
+options:
+  bundleIdPrefix: com.hmtcoder
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_IDENTITY: ""
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGNING_ALLOWED: "NO"
+targets:
+  ScannerQR:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hmtcoder.scannerqr
+        PRODUCT_NAME: ScannerQR
+        INFOPLIST_KEY_CFBundleDisplayName: ScannerQR
+        INFOPLIST_KEY_NSCameraUsageDescription: Camera access is used to scan QR codes.
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: Select photos to scan or create QR artwork.
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: Save generated QR codes to your photo library.
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        GENERATE_INFOPLIST_FILE: YES
