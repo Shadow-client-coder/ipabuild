@@ -40,7 +40,9 @@ struct QRGeneratorView: View {
                         }
                         HStack {
                             Button { saveToPhotos(generated) } label: { Label("Lưu ảnh", systemImage: "square.and.arrow.down") }
-                            ShareLink(item: Image(uiImage: generated), preview: SharePreview("ScannerQR", image: Image(uiImage: generated))) { Label("Chia sẻ", systemImage: "square.and.arrow.up") }
+                            if let imageData = generated.pngData() {
+                                ShareLink(item: imageData, preview: SharePreview("ScannerQR", image: Image(uiImage: generated))) { Label("Chia sẻ", systemImage: "square.and.arrow.up") }
+                            }
                         }.buttonStyle(.bordered)
                     }.padding(18).frame(maxWidth: .infinity).rgbCard()
                 }

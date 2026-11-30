@@ -52,8 +52,8 @@ enum QRImageFactory {
         guard let output = filter.outputImage else { return nil }
         let colorFilter = CIFilter(name: "CIFalseColor")
         colorFilter?.setValue(output, forKey: kCIInputImageKey)
-        colorFilter?.setValue(CIColor(color: foreground), forKey: "inputColor0")
-        colorFilter?.setValue(CIColor(color: background), forKey: "inputColor1")
+        colorFilter?.setValue(CIColor(cgColor: foreground.cgColor ?? UIColor.black.cgColor), forKey: "inputColor0")
+        colorFilter?.setValue(CIColor(cgColor: background.cgColor ?? UIColor.white.cgColor), forKey: "inputColor1")
         guard let colored = colorFilter?.outputImage,
               let cg = CIContext().createCGImage(colored.transformed(by: CGAffineTransform(scaleX: 12, y: 12)), from: colored.transformed(by: CGAffineTransform(scaleX: 12, y: 12)).extent) else { return nil }
         return UIImage(cgImage: cg, scale: 1, orientation: .up)

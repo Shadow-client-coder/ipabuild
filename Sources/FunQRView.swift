@@ -31,7 +31,9 @@ struct FunQRView: View {
                 if let generated {
                     VStack(spacing: 12) {
                         Image(uiImage: generated).interpolation(.none).resizable().scaledToFit().frame(width: 230, height: 230).padding(10).background(.white, in: RoundedRectangle(cornerRadius: 18))
-                        ShareLink(item: Image(uiImage: generated)) { Label("Chia sẻ QR", systemImage: "square.and.arrow.up") }.buttonStyle(.bordered)
+                        if let imageData = generated.pngData() {
+                            ShareLink(item: imageData, preview: SharePreview("ScannerQR", image: Image(uiImage: generated))) { Label("Chia sẻ QR", systemImage: "square.and.arrow.up") }.buttonStyle(.bordered)
+                        }
                     }.frame(maxWidth: .infinity).padding().rgbCard()
                 }
             }.padding(20)

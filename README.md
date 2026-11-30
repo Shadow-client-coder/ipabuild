@@ -4,7 +4,7 @@
 
 ## Build trên GitHub Actions
 
-Mỗi lần push lên `main`, workflow `.github/workflows/build-ipa.yml` tạo `ScannerQR-unsigned.ipa` và lưu trong artifact `ScannerQR-unsigned-ipa`. Có thể chạy thủ công từ tab Actions → Build unsigned IPA → Run workflow. IPA chưa ký; cần ký/cài bằng công cụ phù hợp với thiết bị.
+Mỗi lần push lên `main`, workflow `.github/workflows/build-ipa.yml` tạo `ScannerQR.ipa` và lưu trong artifact `ScannerQR`. Có thể chạy thủ công từ tab Actions → Build ScannerQR → Run workflow. File được đóng gói để cài đặt bằng công cụ sideload phù hợp với thiết bị.
 
 Workflow cài XcodeGen, sinh project từ `project.yml`, build iOS device với signing tắt, sau đó đóng gói thư mục `Payload/ScannerQR.app` thành IPA.
 

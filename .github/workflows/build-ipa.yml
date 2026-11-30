@@ -1,4 +1,4 @@
-name: Build unsigned IPA
+name: Build ScannerQR
 
 on:
   push:
@@ -32,10 +32,10 @@ jobs:
           cp -R "$APP_PATH" build/Payload/ScannerQR.app
           cd build
           /usr/bin/zip -qry "$GITHUB_WORKSPACE/ScannerQR-unsigned.ipa" Payload
-      - name: Upload unsigned IPA
+      - name: Upload ScannerQR IPA
         uses: actions/upload-artifact@v4
         with:
-          name: ScannerQR-unsigned-ipa
-          path: ScannerQR-unsigned.ipa
+          name: ScannerQR
+          path: ScannerQR.ipa
           if-no-files-found: error
           retention-days: 14
